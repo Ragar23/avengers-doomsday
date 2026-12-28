@@ -15,7 +15,8 @@ line reads IN CINEMAS — OUT NOW. It is a single constant, `RELEASE`, at the to
 
 ## Play it
 
-Live at **<https://ragar23.github.io/avengers-doomsday/>**.
+Live at **<https://doomsday-arcade.netlify.app/>**. That site is uploaded by hand,
+so a push here does not update it on its own.
 
 To run it locally: no build step, no dependencies — it is plain HTML, CSS and JS.
 
