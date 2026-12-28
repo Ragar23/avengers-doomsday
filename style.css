@@ -151,7 +151,7 @@ body::after {
 /* One screen, no scroll. The menu asks for one decision — which hero — and
    the rules and the controls are reference beside it, not a column of prose
    under it. Width pays for the height: three cards abreast on anything wide,
-   and on a phone the heroes take a row with the other two sharing the next.
+   and on a phone held upright the three stack, the heroes in one row.
    Every size is a clamp against vh, so a short screen compresses instead of
    overflowing. */
 .menu-inner {
@@ -231,6 +231,19 @@ body::after {
 
 .clock.is-out .clock-lead::after {
   content: " — OUT NOW";
+}
+
+/* Once the film is out there is nothing left to count: five pairs of zeros
+   say less than the two words do, so the words take the line. */
+.clock.is-out b {
+  display: none;
+}
+
+.clock.is-out .clock-lead {
+  display: block;
+  font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+  color: var(--text);
+  text-shadow: 0 0 18px rgba(74, 222, 128, 0.45);
 }
 
 /* ---- the three cards ---- */
@@ -1241,6 +1254,12 @@ body[data-screen="game"] .exit {
     grid-template-columns: 1.45fr 1fr 1.12fr;
   }
 
+  /* An SE on its side is under 780px wide, so the phone rule above had
+     already given the heroes a row of their own and pushed START off. */
+  .card-heroes {
+    grid-column: auto;
+  }
+
   .hero-cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1322,6 +1341,83 @@ body[data-screen="game"] .exit {
 
   .deck {
     gap: 0.35rem;
+  }
+}
+
+/* ---- a phone held upright, with the browser's bars taking their share ----
+   Safari leaves an iPhone about 690px of its 852, and START was the thing
+   that fell off the bottom. The title gives up height first. Then the two
+   reference cards stack at full width instead of sharing a row, which turns
+   a tall column of two-word lines into a few long ones; and the list of keys
+   goes, because a phone has none — the line about the stick is the whole of
+   its controls. */
+@media (orientation: portrait) and (max-width: 780px) {
+  .title-logo {
+    max-height: 17svh;
+  }
+
+  /* START's drop edge hangs 10px under its box */
+  .go {
+    padding-bottom: 12px;
+  }
+
+  body.is-touch .deck {
+    grid-template-columns: 1fr;
+  }
+
+  body.is-touch .keys {
+    display: none;
+  }
+
+  body.is-touch .rules,
+  body.is-touch .touch-note {
+    font-size: clamp(0.74rem, 3.3vw, 0.95rem);
+  }
+
+  body.is-touch .touch-note {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #d7dbe4;
+  }
+}
+
+/* ---- with the bars showing, the four heroes line up in one row ---- */
+@media (orientation: portrait) and (max-width: 780px) and (max-height: 800px) {
+  .hero-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero-card {
+    align-content: start;
+  }
+}
+
+/* ---- an SE, or an old Android ---- */
+@media (orientation: portrait) and (max-width: 780px) and (max-height: 620px) {
+  .title-logo {
+    max-height: 14svh;
+  }
+
+  .hero-perk {
+    display: none;
+  }
+}
+
+/* ---- the first SE, 320 by about 480: everything gives a little ---- */
+@media (orientation: portrait) and (max-width: 360px) and (max-height: 520px) {
+  .title-logo {
+    max-height: 9svh;
+  }
+
+  .card h2 {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  body.is-touch .rules,
+  body.is-touch .touch-note {
+    font-size: 0.66rem;
   }
 }
 

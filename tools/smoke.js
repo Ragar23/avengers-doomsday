@@ -31,7 +31,13 @@ function check(label, cond, detail='') { console.log(`${cond ? ' ok ' : 'FAIL'} 
     const el = document.querySelector('.title-logo');
     return !!el && el.complete && el.naturalWidth > 0;
   }));
-  check('countdown is ticking', await p.evaluate(() => document.querySelector('#countdown [data-unit="seconds"]').textContent !== '00'));
+  //Counting down until the film is out, and saying so from then on.
+  check('countdown is ticking, or says OUT NOW', await p.evaluate(() => {
+    const el = document.querySelector('#countdown');
+    if (!el.classList.contains('is-out')) return el.querySelector('[data-unit="seconds"]').textContent !== '00';
+    return getComputedStyle(el.querySelector('.clock-lead')).display !== 'none'
+        && getComputedStyle(el.querySelector('b')).display === 'none';
+  }));
   check('all four heroes on the menu', await p.locator('.hero-card').count() === 4);
   //The whole menu is one screen: the hero, the rules and the controls all
   //visible at once, with nothing to scroll past to reach START.

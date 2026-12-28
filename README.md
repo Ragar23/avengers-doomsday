@@ -5,8 +5,8 @@ Same engine, different war: you are holding a line against an incursion.
 Doom's Sentinels come through it, his coven of Latverian Witches arrives one
 at a time, and Doom himself waits at wave ten.
 
-The countdown on the menu runs to **18 December 2026**. It is a single
-constant, `RELEASE`, at the top of `src/boot.js`.
+The countdown on the menu runs to **18 December 2026**, and from then on the
+line reads IN CINEMAS — OUT NOW. It is a single constant, `RELEASE`, at the top of `src/boot.js`.
 
 > This repository is the Doomsday game on its own. It began as the
 > `doomsday` branch of
@@ -124,9 +124,10 @@ mostly works too, but a local server is more reliable for the audio and font fil
 
 - **The menu is one screen.** The hero, the rules and the controls are all
   on it at once with nothing to scroll past to reach START — three cards
-  abreast on anything wide, and on a phone the heroes take a row with the
-  other two sharing the next. Everything is sized against viewport height, so
-  a short screen compresses instead of overflowing.
+  abreast on anything wide, and on a phone held upright the four heroes line
+  up in one row with the rules and the controls stacked under them. Everything
+  is sized against viewport height, with the browser's own bars counted, so a
+  short screen compresses instead of overflowing.
 
 - **It plays on a phone**, and the controls have their own space rather than
   sitting on top of the picture. A four-way pad on one side, FIRE, ULT, W and
